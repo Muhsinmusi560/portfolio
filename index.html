@@ -442,6 +442,38 @@ footer{background:#14110F;color:#BDB5A6}
 
 .grp ul{display:flex!important;flex-wrap:wrap;gap:8px}.grp li{width:auto!important;flex:0 0 auto;max-width:100%}
 @media(max-width:560px){.grp li{padding:6px 10px;font-size:.88rem}.grp{padding:20px 18px}}
+
+/* ===== scroll motion ===== */
+@keyframes up{from{opacity:0;transform:translateY(34px)}}
+@keyframes rise{from{opacity:0;transform:translateY(34px) scale(.985)}}
+@keyframes pill{from{opacity:0;transform:scale(.85) translateY(6px)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(240,116,58,.55)}70%,100%{box-shadow:0 0 0 16px rgba(240,116,58,0)}}
+@keyframes nudge{50%{transform:translateY(5px)}}
+.mq{overflow:hidden;background:#14110F;color:#F3EEE3;padding:15px 0;position:relative;z-index:2}
+.mqt{display:flex;width:max-content;white-space:nowrap;font:600 1.02rem var(--fb);letter-spacing:-.01em}
+.mqt span{padding-right:34px}.mqt span::after{content:"/";margin-left:34px;color:#F0743A}
+.mo .hero-g>div:first-child>*{animation:up .9s var(--ease) backwards;animation-delay:calc(var(--hi,0)*110ms + 120ms)}
+.mo .hero-g>div:first-child>:nth-child(2){--hi:1}.mo .hero-g>div:first-child>:nth-child(3){--hi:3}.mo .hero-g>div:first-child>:nth-child(4){--hi:4}.mo .hero-g>div:first-child>:nth-child(5){--hi:5}.mo .hero-g>div:first-child>:nth-child(6){--hi:6}
+.mo h1{animation:none!important}.mo h1 span{display:block;animation:up 1s var(--ease) backwards;animation-delay:calc(var(--hs,0)*130ms + 250ms)}
+.mo h1 span:nth-child(2){--hs:1}.mo h1 span:nth-child(3){--hs:2}
+.mo .rackw{animation:up 1.2s var(--ease) .55s backwards}
+.mo .hero-g>div:first-child{transform:translateY(calc(var(--hp,0)*-46px));opacity:calc(1 - var(--hp,0)*.85)}
+.mo .rackw{transform:translateY(calc(var(--hp,0)*34px))}
+.mo .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.04em .06em .16em;margin:-.04em -.06em -.16em}
+.mo .w>span{display:inline-block;transform:translateY(115%);transition:transform .9s var(--ease);transition-delay:calc(var(--wi,0)*70ms + 80ms)}
+.mo .sh.in .w>span{transform:none}
+.mo .sr{opacity:0}.mo .sr.in{opacity:1;animation:rise .85s var(--ease) var(--sd,0ms) backwards}
+.mo .cc-c .cc-t>span,.mo .cc-c .mt{opacity:0}
+.mo .cc-c.in .cc-t>span,.mo .cc-c.in .mt{opacity:1;animation:pill .5s var(--ease) backwards;animation-delay:calc(var(--pi,0)*38ms + 350ms)}
+.mo .grp.in li{animation:pill .5s var(--ease) backwards;animation-delay:calc(var(--sd,0ms) + 300ms)}
+.tl::after{content:"";position:absolute;left:8.5px;top:8px;bottom:8px;width:2px;border-radius:2px;background:#C2410C;transform-origin:top;transform:scaleY(var(--tp,1))}
+.mo .tl article::before{transition:background .5s,transform .5s var(--ease);transform:scale(.7)}.mo .tl article.in::before{background:#C2410C;transform:none}
+.nxt{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(40px,6vw,72px);font-weight:600;color:var(--acc);text-decoration:none;padding:10px 0}
+.nxt::before{content:"";height:1.5px;width:44px;background:currentColor;transition:width .45s var(--ease)}.nxt:hover::before,.nxt:focus-visible::before{width:96px}
+.nxt i{font-style:normal;display:inline-block;animation:nudge 1.8s ease-in-out infinite}
+.hero .nxt{margin-top:34px}
+.mo .b-dk .btn.pri{animation:ring 2.6s ease-out 1s infinite}
+@media(prefers-reduced-motion:reduce){.nxt i,.b-dk .btn.pri{animation:none!important}}
 </style>
 </head>
 <body>
@@ -498,6 +530,8 @@ footer{background:#14110F;color:#BDB5A6}
 <span class="flt a" aria-hidden="true">VLAN 10</span><span class="flt b" aria-hidden="true">AD DS</span><span class="flt c" aria-hidden="true">DHCP</span>
 </div></div>
 </div></section>
+
+<div class="mq" aria-hidden="true"><div class="mqt" id="mqt"><span>OSPF</span><span>VLANs</span><span>Active Directory</span><span>Azure</span><span>DNS and DHCP</span><span>Cisco routers</span><span>Windows Server 2025</span><span>Subnetting</span><span>NAT and ACLs</span><span>Hyper-V</span><span>VPN</span><span>Packet Tracer</span><span>OSPF</span><span>VLANs</span><span>Active Directory</span><span>Azure</span><span>DNS and DHCP</span><span>Cisco routers</span><span>Windows Server 2025</span><span>Subnetting</span><span>NAT and ACLs</span><span>Hyper-V</span><span>VPN</span><span>Packet Tracer</span></div></div>
 
 <!-- CCNA -->
 <section id="ccna" class="band b-l2" data-name="CCNA" data-c="#C2410C"><div class="wrap">
@@ -655,7 +689,7 @@ var PJ=[
 {c:'rec',k:'Mini project',t:'Building registration and tax records',d:'A system for government use that records buildings and their tax.',m:'Covers registration, de-registration and tax records of buildings in one automated system.',g:['Web app','Database','Records'],p:'#E8356D',pt:'#fff'},
 {c:'web',k:'Personal',t:'Ledgerly expense tracker',d:'A colourful, emoji-based expense tracker made to be fun to log in.',m:'Built for personal use on the phone, designed so logging an expense feels quick and friendly.',g:['JavaScript','Mobile first'],p:'#14B87A'}];
 var RS={'Missing person identification from CCTV':'Matches faces from CCTV footage against a missing-person records database.','Store billing app':'Used for real billing at the shop: price or weight in, printed receipt and WhatsApp bill out.','KeralaDiet tracker':'Live online. Tracks calories and water from Kerala dishes with no sign-up.','Push-pull-legs fitness tracker':'Live online. Logs a six-day workout split with no account.','Daily routine tracker':'Live online. Daily routine and streak tracker that resets each day.','Building registration and tax records':'One system for building registration, de-registration and tax records.','Ledgerly expense tracker':'Quick expense logging on the phone.'};PJ.forEach(function(p){p.r=RS[p.t]});
-function projects(f){$('#pg').innerHTML=PJ.filter(function(p){return f==='all'||p.c===f}).map(function(p,i){return '<article class="pn pj'+(p.w&&f==='all'?' wide':'')+' rv in" style="--p:'+p.p+(p.pt?';--pt:'+p.pt:'')+'"><div class="ph"><small>'+p.k+'</small><h3>'+p.t+'</h3></div>'+(p.img?'<img class="shot" src="'+p.img+'" alt="Screenshot of '+p.t+'" loading="lazy">':'')+'<div class="pb"><p>'+p.d+'</p>'+(p.r?'<p class="res"><b>Result.</b> '+p.r+'</p>':'')+'<div class="more">'+p.m+'</div><div class="tags">'+p.g.map(function(g){return '<span>'+g+'</span>'}).join('')+'</div><div class="row"><button class="chip" aria-expanded="false">Details</button>'+(p.u?'<a class="chip" href="'+p.u+'" target="_blank" rel="noopener">Open live app '+ic('ext')+'</a>':'')+'</div></div></article>'}).join('');
+function projects(f){$('#pg').innerHTML=PJ.filter(function(p){return f==='all'||p.c===f}).map(function(p,i){return '<article class="pn pj'+(p.w&&f==='all'?' wide':'')+' " style="--p:'+p.p+(p.pt?';--pt:'+p.pt:'')+'"><div class="ph"><small>'+p.k+'</small><h3>'+p.t+'</h3></div>'+(p.img?'<img class="shot" src="'+p.img+'" alt="Screenshot of '+p.t+'" loading="lazy">':'')+'<div class="pb"><p>'+p.d+'</p>'+(p.r?'<p class="res"><b>Result.</b> '+p.r+'</p>':'')+'<div class="more">'+p.m+'</div><div class="tags">'+p.g.map(function(g){return '<span>'+g+'</span>'}).join('')+'</div><div class="row"><button class="chip" aria-expanded="false">Details</button>'+(p.u?'<a class="chip" href="'+p.u+'" target="_blank" rel="noopener">Open live app '+ic('ext')+'</a>':'')+'</div></div></article>'}).join('');
 $$('#pg .pj').forEach(function(c){var b=c.querySelector('button');b.onclick=function(){var o=c.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Hide details':'Details'}})}
 chips('#pf',projects);projects('all');
 if(!rm&&matchMedia('(hover:hover)').matches)$('#pg').addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.pj');if(!c)return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*5).toFixed(2)+'deg) rotateX('+(-y*4).toFixed(2)+'deg) translateY(-4px)'});
@@ -680,9 +714,33 @@ var CC=[
 ['Backup, boot and recovery',['Backup and restore of Cisco IOS','TFTP server software','Backup router configuration','Restore router configuration','Router boot sequence','Setting the configuration register','Modifying the configuration register','Booting to ROM monitor mode','Break sequence into ROMMON','Boot system commands','Recovering a lost password']]];
 (function(){var g=$('#ccg'),tot=0;CC.forEach(function(m){tot+=m[1].length});
 function draw(q){q=q.trim().toLowerCase();var h='',shown=0;CC.forEach(function(m,k){var all=!q||m[0].toLowerCase().indexOf(q)>-1,t=all?m[1]:m[1].filter(function(x){return x.toLowerCase().indexOf(q)>-1});if(!t.length)return;shown+=t.length;
-h+='<article class="cc-c"><div class="cc-h"><h3>'+m[0]+'<small>'+t.length+(t.length===1?' topic':' topics')+'</small></h3></div><div class="cc-t">'+t.map(function(x,i){return'<span'+(!q&&i>4?' class="x" hidden':'')+'>'+x+'</span>'}).join('')+(!q&&t.length>5?'<button class="mt" type="button">+'+(t.length-5)+' more</button>':'')+'</div></article>'});
+h+='<article class="cc-c"><div class="cc-h"><h3>'+m[0]+'<small>'+t.length+(t.length===1?' topic':' topics')+'</small></h3></div><div class="cc-t">'+t.map(function(x,i){return'<span style="--pi:'+i+'"'+(!q&&i>4?' class="x" hidden':'')+'>'+x+'</span>'}).join('')+(!q&&t.length>5?'<button class="mt" type="button">+'+(t.length-5)+' more</button>':'')+'</div></article>'});
 g.innerHTML=h;$('#ccn').style.display=shown?'none':'block';$('#ccc').textContent=q?shown+' matching topics':'';if(typeof layout==='function')layout()}
 g.onclick=function(e){var b=e.target.closest('.mt');if(!b)return;$$('.x',b.parentNode).forEach(function(x){x.hidden=false});b.remove();if(typeof layout==='function')layout()};$('#ccq').oninput=function(){draw(this.value)};draw('')})();
+
+/* ---------- scroll motion ---------- */
+(function(){
+if(rm)return;
+root.classList.add('mo');
+function wrap(nd,n){var w=document.createElement('span'),i=document.createElement('span');w.className='w';i.style.setProperty('--wi',n);i.appendChild(nd);w.appendChild(i);w.setAttribute('aria-hidden','true');return w}
+$$('.sh h2').forEach(function(h){var n=0,full=h.textContent.trim(),out=[];h.setAttribute('aria-label',full);
+Array.prototype.slice.call(h.childNodes).forEach(function(nd){if(nd.nodeType===3){nd.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){out.push(document.createTextNode(' '));return}out.push(wrap(document.createTextNode(t),n++))})}else out.push(wrap(nd,n++))});
+h.textContent='';out.forEach(function(o){h.appendChild(o)})});
+var sio=new IntersectionObserver(function(es){var k=0;es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.style.setProperty('--sd',(k++*85)+'ms');t.classList.add('in');sio.unobserve(t)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+function reg(c){c.querySelectorAll('.cc-c,.grp,.pj,.tl article,.roles span,.nxt').forEach(function(el){if(el.dataset.sr||el.classList.contains('rv'))return;el.dataset.sr=1;el.classList.add('sr');sio.observe(el)})}
+var list=$$('main section');
+list.forEach(function(sc,i){var nx=list[i+1];if(!nx)return;var a=document.createElement('a');a.className='nxt';a.href='#'+nx.id;a.innerHTML=(sc.classList.contains('hero')?'See what I can do':'Next: '+(nx.getAttribute('data-name')||nx.id))+' <i aria-hidden="true">\u2193</i>';(sc.classList.contains('hero')?sc.querySelector('.hero-g>div'):sc.querySelector('.wrap')).appendChild(a)});
+reg(document);
+['#ccg','#gr','#pg'].forEach(function(q){var c=$(q);if(c)new MutationObserver(function(){reg(c)}).observe(c,{childList:true})});
+/* marquee speeds up while scrolling */
+var mqt=$('#mqt'),an=mqt&&mqt.animate?mqt.animate([{transform:'translateX(0)'},{transform:'translateX(-50%)'}],{duration:42000,iterations:Infinity}):null,last=scrollY,vel=0,hero=$('#top'),tl=$('.tl'),tick=false;
+function frame(){tick=false;var y=scrollY,dy=y-last;last=y;vel=vel*.86+Math.abs(dy)*.14;if(an)an.playbackRate=1+Math.min(vel/6,6);
+var hp=Math.min(1,Math.max(0,y/(hero.offsetHeight*.75)));hero.style.setProperty('--hp',hp.toFixed(3));
+if(tl){var r=tl.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.65-r.top)/r.height));tl.style.setProperty('--tp',p.toFixed(3))}
+if(vel>.05)req()}
+function req(){if(!tick){tick=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
+})();
 layout();
 })();
 </script>
